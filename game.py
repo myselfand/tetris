@@ -3,52 +3,38 @@ import random
 import math
 pygame.init()
 
-class Squares(pygame.sprite.Sprite):
-    def __init__(self):
-        super().__init__()
-        self.image = pygame.Surface([10,20])
-        self.image.fill((0,255,0))
-        self.rect = self.image.get_rect()
-        
-    def t_shape(self):
-        pass
-    def l_shape(self):
-        pass
-    def o_shape(self):
-        for i in range(0,3,-1):
-            for j in range(0,2,1):
-                pass
-        measures = ((20,20),(20,0),(0,0),(0,20))
-    def i_shape(self):
-        measures = ((0,0),(0,20),(0,40),(0,60))
-        
-    def z_shape(self):
-        pass
-    def j_shape(self):
-        pass
-    def s_shape(self):
-        pass
-#create 2d array for this
-tiles = ["blue_pixel","green_pixel","red_pixel","purple_pixel","orange_pixel"]
-i_measures = ((0,0),(0,20),(0,40),(0,60))
-o_measures = ((20,20),(20,0),(0,0),(0,20))
-z_measures = ((20,0),(40,0),(40,20),(60,20))
-j_measures = ((0,20),(0,40),(0,60),(20,60))
 
-t_measures = ((0,20),(0,40),(0,60),(20,40))
-def reshape(filename):
-   filename = pygame.image.load(f"tiles/{filename}.png")
-   filename_scale = pygame.transform.scale(filename,(20,20))
-   return filename_scale
+    
+class Tiles:
+    def __init__(self):
+       self.i_measures = ((0,0),(0,20),(0,40),(0,60))
+       self.o_measures = ((20,20),(20,0),(0,0),(0,20))
+       self.z_measures = ((20,0),(40,0),(40,20),(60,20))
+       self.j_measures = ((0,20),(0,40),(0,60),(20,60))
+
+       self.t_measures = ((0,20),(0,40),(0,60),(20,40))
+
+       self.tiles = ["blue_pixel","green_pixel","red_pixel","purple_pixel","orange_pixel"]
+    def reshape(self,filename):
+        filename = pygame.image.load(f"tiles/{filename}.png")
+        filename_scale = pygame.transform.scale(filename,(20,20))
+        return filename_scale
+    def go_down(self):
+        pass
+
+
+#create 2d array for this
+
 
 
 
 class Game:
     def __init__(self,screen):
         self.blocks = 0
-        self.square = Squares()
+
         self.all_lists = pygame.sprite.Group()
-        self.all_lists.add(self.square)
+
+        self.tile1 = Tiles()
 
         
         self.screen = screen
@@ -56,10 +42,15 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_LEFT:
+                    print("LEFT!")
+                if  event.key == pygame.K_RIGHT:
+                    print("RIGHT")
             self.screen.fill((255,255,255))
             for i in range(4):
 
-               self.screen.blit(reshape(tiles[0]),z_measures[i])
+               self.screen.blit(self.tile1.reshape(self.tile1.tiles[0]),self.tile1.z_measures[i])
 
             
             pygame.display.flip()
@@ -92,3 +83,14 @@ def main():
 
     game = Game(screen)
     running = True
+
+    while running:
+        game.run_events(running)
+        game.draw_grid(screen)
+  
+      
+       
+        
+
+if __name__ == "__main__":
+    main()
